@@ -18,12 +18,12 @@
 </header>
 <main id="main">
 <section class="wrap"><h1>Order Inquiry</h1><p>Fill in the form and we will contact you on WhatsApp. No payment is taken on this website.</p>
-<div class="split"><form onsubmit="return false" id="orderForm">
+<div class="split"><form onsubmit="handleInquiry();return false" id="orderForm">
 <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name"></div>
 <div class="field"><label for="phone">Phone number</label><input type="tel" id="phone" name="phone"></div>
 <div class="field"><label for="email">Email</label><input type="email" id="email" name="email"></div>
 <div class="field"><label for="city">City</label><input type="text" id="city" name="city"></div>
-<div class="field"><label for="product">Product</label><select id="product" name="product"><option value="Dusty Rose Georgette Hijab">Dusty Rose Georgette Hijab</option><option value="Ivory Georgette Hijab">Ivory Georgette Hijab</option><option value="Olive Georgette Hijab">Olive Georgette Hijab</option><option value="Sage Chiffon Hijab">Sage Chiffon Hijab</option><option value="Sky Blue Chiffon Hijab">Sky Blue Chiffon Hijab</option><option value="Blush Chiffon Hijab">Blush Chiffon Hijab</option><option value="Plum Silk Hijab">Plum Silk Hijab</option><option value="Champagne Silk Hijab">Champagne Silk Hijab</option><option value="Mocha Jersey Hijab">Mocha Jersey Hijab</option><option value="Charcoal Jersey Hijab">Charcoal Jersey Hijab</option><option value="Classic Black Niqab">Classic Black Niqab</option><option value="Two-Layer Navy Niqab">Two-Layer Navy Niqab</option><option value="Soft Grey Niqab">Soft Grey Niqab</option><option value="Brown Niqab">Brown Niqab</option></select></div>
+<div class="field"><label for="product">Product</label><select id="product" name="product"><option value="General Question / Other">General Question / Other</option><option value="Dusty Rose Georgette Hijab">Dusty Rose Georgette Hijab</option><option value="Ivory Georgette Hijab">Ivory Georgette Hijab</option><option value="Olive Georgette Hijab">Olive Georgette Hijab</option><option value="Sage Chiffon Hijab">Sage Chiffon Hijab</option><option value="Sky Blue Chiffon Hijab">Sky Blue Chiffon Hijab</option><option value="Blush Chiffon Hijab">Blush Chiffon Hijab</option><option value="Plum Silk Hijab">Plum Silk Hijab</option><option value="Champagne Silk Hijab">Champagne Silk Hijab</option><option value="Mocha Jersey Hijab">Mocha Jersey Hijab</option><option value="Charcoal Jersey Hijab">Charcoal Jersey Hijab</option><option value="Classic Black Niqab">Classic Black Niqab</option><option value="Two-Layer Navy Niqab">Two-Layer Navy Niqab</option><option value="Soft Grey Niqab">Soft Grey Niqab</option><option value="Brown Niqab">Brown Niqab</option></select></div>
 <div class="field"><label for="qty">Quantity</label><input type="number" id="qty" name="qty" min="1" max="10" value="1"></div>
 <div class="field"><label for="msg">Message</label><textarea id="msg" name="msg" rows="4"></textarea></div>
 <button class="btn" type="submit">Send Inquiry</button></form>
@@ -38,5 +38,6 @@
 <p class="note">&copy; 2026 The Modest Minds</p>
 </footer>
 <script src="js/main.js"></script>
+  <script> function handleInquiry() {   var product = document.getElementById('product').value;   if (product === 'General Question / Other') {     alert('Thank you for your question! We will reply to you soon.');   } else {     alert('Thank you! Your order inquiry has been received. We will contact you on WhatsApp soon.');   } } </script>
 </body>
 </html>
