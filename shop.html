@@ -34,5 +34,6 @@
 <p class="note">&copy; 2026 The Modest Minds</p>
 </footer>
 <script src="js/main.js"></script>
+  <script> document.querySelectorAll('a[href="order.html"]').forEach(function(btn) {   var card = btn.closest('div');   var title = card ? card.querySelector('h2, h3') : null;   if (title) {     btn.href = 'order.html?product=' + encodeURIComponent(title.textContent.trim());   } }); </script>
 </body>
 </html>
