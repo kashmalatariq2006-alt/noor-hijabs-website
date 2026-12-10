@@ -346,3 +346,6 @@ textarea {
         padding: 4.5rem 1rem
     }
 }
+
+body.dark { background: #1a1a1a; color: white; }
+body.dark .card { background: #2a2a2a; }

@@ -34,6 +34,9 @@
     <section class="wrap">
       <h1>Shop</h1>
       <p>Choose an item and send an order.</p>
+      <input type="text" id="searchInput" placeholder="Search hijabs...">
+<p>Cart: <span id="cartCount">0</span> items | <span id="cartTotal">Rs 0</span></p>
+<button id="darkToggle">Dark Mode</button>
       <h2 id="hijabs">Georgette hijabs</h2>
       <div class="grid">
         <article class="card" data-type="hijab" data-fabric="Georgette" data-price="1200">
@@ -42,6 +45,7 @@
           <h3>Dusty Rose Georgette Hijab</h3>
           <p>Georgette | Dusty rose</p>
           <p class="price">Rs 750</p><a class="btn small" href="order.html" ><i class="fa-solid fa-bag-shopping"></i> Order this</a>
+
         </article>
         <article class="card" data-type="hijab" data-fabric="Georgette" data-price="1250">
           <figure><img src="images/g-ivory.jpg" alt="Ivory Georgette Hijab illustration" width="400" height="300">
@@ -184,6 +188,10 @@
       }
     });
   </script>
+  <div id="quickModal" style="display:none; position:fixed; top:30%; left:30%; background:white; padding:20px; border:1px solid black; z-index:100;">
+  <p id="modalText"></p>
+  <button id="closeModal">Close</button>
+</div>
 </body>
 
 </html>
