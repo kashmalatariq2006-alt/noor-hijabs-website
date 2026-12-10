@@ -117,7 +117,7 @@ if (!document.getElementById("cartBtn")) {
   const cartBtn = document.createElement("button");
   cartBtn.id = "cartBtn";
   cartBtn.textContent = "🛒 Cart (0)";
-  cartBtn.style.cssText = "position:fixed; top:10px; right:150px; z-index:10000; padding:8px 14px; border-radius:20px; border:none; background:#b76e79; color:#fff; cursor:pointer;";
+  cartBtn.style.cssText = "position:fixed; top:70px; right:150px; z-index:10000; padding:8px 14px; border-radius:20px; border:none; background:#b76e79; color:#fff; cursor:pointer;";
   document.body.appendChild(cartBtn);
   cartBtn.addEventListener("click", openCart);
 }
