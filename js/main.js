@@ -141,7 +141,7 @@ function renderCart() {
   });
 
   const cartButton = document.getElementById("cartButton");
-  if (cartButton) cartButton.textContent = `CARD (${count})`;
+  if (cartButton) cartButton.textContent = `CART (${count})`;
 
   const countElement = document.getElementById("cartCount");
   if (countElement) countElement.textContent = String(count);
