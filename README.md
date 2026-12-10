@@ -7,8 +7,7 @@ Course project for CSC-114 Introduction to ICT, BSCS-1C
 - Mahnoor Fareed 01-134262-043 (member)
 
 ## Purpose
-A catalogue website for Noor Hijabs with a shop page,
-fabric guide, FAQ and an order-inquiry form. No online payment.
+A catalogue website for Noor Hijabs that allows users to explore different hijab styles, browse products, learn about fabrics, find answers through FAQs, and submit order inquiries. Online payment is not available.
 
 ## Features
 - User-friendly navigation
