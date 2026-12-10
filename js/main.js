@@ -1,7 +1,10 @@
 // Auto-add buttons to ALL cards
 document.querySelectorAll(".card").forEach(card => {
-  const name = card.querySelector("h3").textContent;
-  const price = card.querySelector(".price").textContent.replace(/[^0-9]/g, "");
+   const nameEl = card.querySelector("h3");
+  const priceEl = card.querySelector(".price");
+  if (!nameEl || !priceEl) return;
+  const name = nameEl.textContent;
+  const price = priceEl.textContent.replace(/[^0-9]/g, "");
   const btn1 = document.createElement("button");
   btn1.className = "add-btn";
   btn1.dataset.name = name;
