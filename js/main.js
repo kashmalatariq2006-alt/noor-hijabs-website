@@ -62,7 +62,7 @@ document.querySelectorAll(".add-btn").forEach(b => {
   b.addEventListener("click", () => {
     cart.push({ name: b.dataset.name, price: Number(b.dataset.price) });
     updateCart();
-    alert(b.dataset.name + " added!");
+    showToast(b.dataset.name + " added!");
   });
 });
 updateCart();
@@ -110,3 +110,69 @@ document.querySelectorAll(".quick-btn").forEach(b => {
   });
 });
 if (closeModal && modal) closeModal.addEventListener("click", () => modal.style.display = "none");
+// ===== CART DRAWER FOR ALL PAGES =====
+
+
+if (!document.getElementById("cartBtn")) {
+  const cartBtn = document.createElement("button");
+  cartBtn.id = "cartBtn";
+  cartBtn.textContent = "🛒 Cart (0)";
+  cartBtn.style.cssText = "position:fixed; top:10px; right:150px; z-index:10000; padding:8px 14px; border-radius:20px; border:none; background:#b76e79; color:#fff; cursor:pointer;";
+  document.body.appendChild(cartBtn);
+  cartBtn.addEventListener("click", openCart);
+}
+
+if (!document.getElementById("cartDrawer")) {
+  const drawer = document.createElement("div");
+  drawer.id = "cartDrawer";
+  drawer.style.cssText = "display:none; position:fixed; top:0; right:0; width:320px; height:100%; background:white; z-index:10001; padding:20px; box-shadow:-4px 0 20px rgba(0,0,0,0.3); overflow-y:auto;";
+  drawer.innerHTML = `
+    <h2>Your Cart</h2>
+    <div id="cartList"></div>
+    <h3 id="cartTotal">Total: Rs 0</h3>
+    <button id="checkoutWhatsApp" style="width:100%; padding:12px; background:#25D366; color:white; border:none; border-radius:10px; cursor:pointer;">Checkout on WhatsApp</button>
+    <br><br>
+    <button onclick="document.getElementById('cartDrawer').style.display='none'" style="width:100%; padding:10px;">Close</button>
+  `;
+  document.body.appendChild(drawer);
+  document.getElementById("checkoutWhatsApp").addEventListener("click", () => {
+    if ( cart.length === 0) { showToast("Cart is empty!"); return; }
+    let msg = "New Order from Noor Hijabs:%0A";
+    let total = 0;
+     cart.forEach(item => {
+      msg += `${item.name} - Rs ${item.price} x ${item.qty}%0A`;
+      total += item.price * item.qty;
+    });
+    msg += `Total: Rs ${total + 250} (incl. Rs 250 delivery)`;
+    window.open("https://wa.me/923001234567?text=" + msg, "_blank");
+  });
+}
+
+function openCart() {
+  const list = document.getElementById("cartList");
+  const drawer = document.getElementById("cartDrawer");
+  let total = 0;
+  if ( cart.length === 0) {
+    list.innerHTML = "<p>Cart is empty!</p>";
+  } else {
+    list.innerHTML =  cart.map((item, i) => {
+      total += item.price * item.qty;
+      return `<p>${item.name} - Rs ${item.price} x ${item.qty} = Rs ${item.price * item.qty} <button onclick="removeFromCart(${i})">❌</button></p>`;
+    }).join("");
+  }
+  document.getElementById("cartTotal").textContent = "Total: Rs " + (total + 250);
+  drawer.style.display = "block";
+}
+
+function removeFromCart(i) {
+   cart.splice(i, 1);
+  localStorage.setItem("noorCart", JSON.stringify( cart));
+  openCart();
+  updateCartBtn();
+}
+
+function updateCartBtn() {
+  const b = document.getElementById("cartBtn");
+  if (b) b.textContent = "🛒 Cart (" +  cart.length + ")";
+}
+updateCartBtn();
