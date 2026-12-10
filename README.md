@@ -17,6 +17,8 @@ fabric guide, FAQ and an order-inquiry form. No online payment.
 - Fabric information guide
 - Frequently Asked Questions
 - Order inquiry form
+- Dark & Light Mode
+- Responsive Design
 
 ## Pages
 Home, Shop, Fabric Guide, About, FAQ, Order Inquiry
