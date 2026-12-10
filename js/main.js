@@ -135,16 +135,16 @@ if (!document.getElementById("cartDrawer")) {
     <button onclick="document.getElementById('cartDrawer').style.display='none'" style="width:100%; padding:10px;">Close</button>
   `;
   document.body.appendChild(drawer);
-  document.getElementById("checkoutWhatsApp").addEventListener("click", () => {
+  document.getElementById("checkout on Order page").addEventListener("click", () => {
     if ( cart.length === 0) { showToast("Cart is empty!"); return; }
     let msg = "New Order from Noor Hijabs:%0A";
     let total = 0;
      cart.forEach(item => {
-      msg += `${item.name} - Rs ${item.price} x ${item.qty}%0A`;
-      total += item.price * item.qty;
+     msg += `${item.name} - Rs ${item.price} x ${item.qty || 1}%0A`;
+      total += item.price * (item.qty || 1);
     });
     msg += `Total: Rs ${total + 250} (incl. Rs 250 delivery)`;
-    window.open("https://wa.me/923001234567?text=" + msg, "_blank");
+    window.location.href = "order.html";
   });
 }
 
@@ -156,8 +156,9 @@ function openCart() {
     list.innerHTML = "<p>Cart is empty!</p>";
   } else {
     list.innerHTML =  cart.map((item, i) => {
-      total += item.price * item.qty;
-      return `<p>${item.name} - Rs ${item.price} x ${item.qty} = Rs ${item.price * item.qty} <button onclick="removeFromCart(${i})">❌</button></p>`;
+     total += item.price * (item.qty || 1);
+const q = item.qty || 1;
+return "<p>" + item.name + " - Rs " + item.price + " x " + q + " = Rs " + (item.price * q) + " <button onclick=\"removeFromCart(" + i + ")\">X</button></p>";
     }).join("");
   }
   document.getElementById("cartTotal").textContent = "Total: Rs " + (total + 250);
