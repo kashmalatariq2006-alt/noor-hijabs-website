@@ -5,6 +5,17 @@
     --cream: #FBF5F0;
     --rose: #D9A5A0;
     --sage: #2F6B5A;
+    --page-bg: var(--cream);
+    --surface: #fff;
+    --border: var(--rose);
+    --heading: var(--plum);
+    --link: var(--plum);
+    --price: var(--sage);
+    --input-bg: #fff;
+    --header-bg: var(--plum);
+    --footer-bg: var(--text);
+    --control-bg: var(--rose);
+    --control-text: var(--text);
     --gap: 1rem
 }
 
@@ -18,14 +29,14 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     color: var(--text);
-    background: var(--cream)
+    background: var(--page-bg)
 }
 
 h1,
 h2,
 h3 {
     font-family: Georgia, serif;
-    color: var(--plum);
+    color: var(--heading);
     line-height: 1.25
 }
 
@@ -36,7 +47,7 @@ img {
 }
 
 a {
-    color: var(--plum)
+    color: var(--link)
 }
 
 :focus-visible {
@@ -58,7 +69,7 @@ a {
 }
 
 .site-header {
-    background: var(--plum);
+    background: var(--header-bg);
     color: #fff
 }
 
@@ -83,12 +94,23 @@ a {
 }
 
 .menu-toggle {
-    background: var(--rose);
-    color: var(--text);
+    background: var(--control-bg);
+    color: var(--control-text);
     border: 0;
     border-radius: 6px;
     padding: .5rem 1rem;
     font-size: 1rem
+}
+
+.theme-toggle {
+    background: var(--control-bg);
+    color: var(--control-text);
+    border: 0;
+    border-radius: 6px;
+    padding: .5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: .5rem
 }
 
 .nav-links {
@@ -174,8 +196,8 @@ a {
 }
 
 .card {
-    background: #fff;
-    border: 1px solid var(--rose);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1rem
 }
@@ -192,7 +214,7 @@ a {
 
 .price {
     font-weight: 700;
-    color: var(--sage)
+    color: var(--price)
 }
 
 .ticks {
@@ -202,12 +224,12 @@ a {
 
 .ticks li::before {
     content: "\2713 ";
-    color: var(--sage);
+    color: var(--price);
     font-weight: 700
 }
 
 .tip {
-    background: #fff;
+    background: var(--surface);
     border-left: 5px solid var(--rose);
     padding: .6rem 1rem;
     margin-top: 1.5rem
@@ -226,7 +248,7 @@ a {
 table {
     border-collapse: collapse;
     width: 100%;
-    background: #fff
+    background: var(--surface)
 }
 
 caption {
@@ -237,7 +259,7 @@ caption {
 
 th,
 td {
-    border: 1px solid var(--rose);
+    border: 1px solid var(--border);
     padding: .6rem;
     text-align: left
 }
@@ -248,8 +270,8 @@ thead th {
 }
 
 details {
-    background: #fff;
-    border: 1px solid var(--rose);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: .6rem 1rem;
     margin-bottom: .6rem
@@ -277,13 +299,14 @@ textarea {
     width: 100%;
     font: inherit;
     padding: .6rem;
-    border: 1px solid #8a7a8a;
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: #fff
+    background: var(--input-bg);
+    color: var(--text)
 }
 
 .site-footer {
-    background: var(--text);
+    background: var(--footer-bg);
     color: #fff;
     padding: 1.5rem 1rem;
     margin-top: 2rem
@@ -347,21 +370,57 @@ textarea {
     }
 }
 
-body.dark { background: #1a1a1a; color: white; }
-body.dark .card { background: #2a2a2a; }
-body.dark header, body.dark nav, body.dark section, body.dark footer {
-  background: #1e1e1e !important;
-  color: white !important;
+body.dark {
+    --text: #f3edf2;
+    --page-bg: #17141a;
+    --surface: #28232b;
+    --border: #514653;
+    --heading: #efc3d6;
+    --link: #efb9d1;
+    --price: #9bd5b9;
+    --input-bg: #211d24;
+    --header-bg: #281d2a;
+    --footer-bg: #100e12;
+    --control-bg: #493344;
+    --control-text: #fff;
+    color-scheme: dark;
 }
-body.dark h1, body.dark h2, body.dark h3, body.dark p, body.dark label, body.dark a {
-  color: white !important;
+
+body.dark .nav-links a:hover,
+body.dark .nav-links a[aria-current="page"] {
+    background: rgba(255, 255, 255, .12);
 }
-body.dark input, body.dark select, body.dark textarea {
-  background: #2a2a2a !important;
-  color: white !important;
-  border-color: #444 !important;
+
+body.dark .site-footer {
+    color: var(--text);
 }
-body.dark button {
-  background: #444 !important;
-  color: white !important;
+
+body.dark .site-footer h2 {
+    color: var(--heading);
+}
+
+body.dark .site-footer a {
+    color: var(--link);
+}
+
+body.dark .btn {
+    background: #34705a;
+    color: #fff;
+}
+
+body.dark .btn:hover {
+    background: #76416a;
+}
+
+body.dark .theme-toggle:hover,
+body.dark .menu-toggle:hover {
+    background: #68465e;
+}
+
+body.dark #noorPopup > div,
+body.dark #quickModal,
+body.dark #quickViewModal {
+    background: var(--surface) !important;
+    color: var(--text);
+    border-color: var(--border) !important;
 }
