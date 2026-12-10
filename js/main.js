@@ -1,3 +1,11 @@
+// AUTO DARK BUTTON FOR ALL PAGES
+if (!document.getElementById("darkToggle")) {
+  const btn = document.createElement("button");
+  btn.id = "darkToggle";
+  btn.textContent = "🌙 Dark Mode";
+  btn.style.cssText = "position:fixed; top:10px; right:10px; z-index:10000; padding:8px 14px; border-radius:20px; border:none; background:#333; color:#fff; cursor:pointer;";
+  document.body.appendChild(btn);
+}
 // Auto-add buttons to ALL cards
 document.querySelectorAll(".card").forEach(card => {
    const nameEl = card.querySelector("h3");

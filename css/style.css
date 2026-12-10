@@ -349,3 +349,19 @@ textarea {
 
 body.dark { background: #1a1a1a; color: white; }
 body.dark .card { background: #2a2a2a; }
+body.dark header, body.dark nav, body.dark section, body.dark footer {
+  background: #1e1e1e !important;
+  color: white !important;
+}
+body.dark h1, body.dark h2, body.dark h3, body.dark p, body.dark label, body.dark a {
+  color: white !important;
+}
+body.dark input, body.dark select, body.dark textarea {
+  background: #2a2a2a !important;
+  color: white !important;
+  border-color: #444 !important;
+}
+body.dark button {
+  background: #444 !important;
+  color: white !important;
+}
